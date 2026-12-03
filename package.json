@@ -1,0 +1,18 @@
+{
+  "name": "snowrider3d-html5",
+  "version": "1.0.0",
+  "description": "Open-source Rust + WebAssembly 3D-perspective downhill sledding game in TypeScript with unlockable sleds, Gamepad support, Relaxed Cruise mode, and full SEO.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build:wasm": "cargo build --target wasm32-unknown-unknown --release",
+    "build": "npm run build:wasm && node build.mjs",
+    "dev": "npm run build:wasm && node build.mjs --serve",
+    "typecheck": "tsc --noEmit",
+    "test": "cargo test && npm run build:wasm && node --test tests/*.test.ts"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.3"
+  }
+}

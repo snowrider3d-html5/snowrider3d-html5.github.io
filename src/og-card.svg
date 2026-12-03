@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#DCEEFB"/>
+  <polygon points="0,420 260,170 520,420" fill="#93C5FD"/>
+  <polygon points="420,420 710,140 990,420" fill="#BFDBFE"/>
+  <rect x="0" y="420" width="1200" height="210" fill="#FFFFFF"/>
+  <rect x="70" y="70" width="1060" height="490" rx="16" fill="none" stroke="#0F2942" stroke-width="6"/>
+  <rect x="115" y="115" width="370" height="42" rx="6" fill="#0F2942"/>
+  <text x="135" y="143" fill="#FFFFFF" font-family="monospace" font-size="22" font-weight="bold">3D PERSPECTIVE // TYPESCRIPT</text>
+  <text x="115" y="255" fill="#0F2942" font-family="sans-serif" font-size="70" font-weight="800">Snow Rider 3D HTML5</text>
+  <text x="115" y="320" fill="#334155" font-family="sans-serif" font-size="31">Downhill 3D sledding · Gamepad support · Relaxed Cruise mode</text>
+  <polygon points="940,420 995,250 1050,420" fill="#14532D"/>
+  <rect x="815" y="455" width="140" height="36" rx="6" fill="#DC2626"/>
+  <rect x="802" y="492" width="166" height="12" rx="4" fill="#78350F"/>
+  <rect x="115" y="445" width="380" height="62" rx="8" fill="#0284C7"/>
+  <text x="305" y="486" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="26" font-weight="bold">Ride Free in Your Browser</text>
+</svg>

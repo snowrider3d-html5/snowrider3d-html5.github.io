@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Snow Rider 3D HTML5 — Play Full 4-Zone Rust WebAssembly 3D Sledding</title>
+    <meta
+      name="description"
+      content="Play full Snow Rider 3D compiled directly from Rust to WebAssembly. 4 dynamic alpine zones, 8 unlockable sleds, aerial tricks, ice chasms, Gamepad support, and MIT open-source code."
+    />
+    <link rel="canonical" href="https://snowrider3d-html5.github.io/" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="theme-color" content="#0F172A" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Snow Rider 3D HTML5 — Full 4-Zone Rust + WebAssembly Game" />
+    <meta
+      property="og:description"
+      content="Carve down 4 shifting alpine zones powered by Rust and WebAssembly. Leap chasms, land aerial tricks, unlock 8 sleds, zero iframes."
+    />
+    <meta property="og:url" content="https://snowrider3d-html5.github.io/" />
+    <meta property="og:image" content="https://snowrider3d-html5.github.io/og-card.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Snow Rider 3D HTML5 — Full Rust/WASM 3D Game" />
+    <meta
+      name="twitter:description"
+      content="Open-source Rust + WebAssembly 3D downhill sledding game with 4 zones, 8 unlockable sleds, and Gamepad support."
+    />
+    <meta name="twitter:image" content="https://snowrider3d-html5.github.io/og-card.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "VideoGame",
+            "name": "Snow Rider 3D HTML5",
+            "url": "https://snowrider3d-html5.github.io/",
+            "genre": ["Arcade", "3D Endless Runner", "Winter Sports"],
+            "playMode": "SinglePlayer",
+            "gamePlatform": "Web Browser (Rust + WebAssembly + HTML5 Canvas)",
+            "applicationCategory": "Game",
+            "operatingSystem": "Windows, macOS, Linux, iOS, Android",
+            "isAccessibleForFree": true,
+            "description": "Full open-source Rust + WebAssembly 3D-perspective downhill sledding game with 4 alpine lighting zones, 8 unlockable sleds, gift arc trails, aerial trick bonuses, ice chasms, and Gamepad API support."
+          },
+          {
+            "@type": "SoftwareSourceCode",
+            "name": "snowrider3d-html5",
+            "codeRepository": "https://github.com/snowrider3d-html5/snowrider3d-html5.github.io",
+            "programmingLanguage": ["Rust", "WebAssembly", "TypeScript"],
+            "license": "https://opensource.org/licenses/MIT"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do you steer, jump, and score tricks in Snow Rider 3D HTML5?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Use Left/Right Arrow keys (or A/D) to carve and Spacebar or Up Arrow to jump. Clearing boulders, logs, or ice chasms while airborne awards +15 Air Trick bonus points."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do you unlock all 8 sleds in the Sled Garage?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Collect red gift boxes across runs — your lifetime gift total is saved in localStorage and unlocks 8 sled designs from Classic Red Wood (0 gifts) up to Aurora Pro (55 gifts)."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Where is the Rust 3D engine source code?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Perspective 3D camera projection, Z-slice collision checks, painter sorting, and obstacle generation live in rust/src/*.rs and compile directly to snowrider3d_engine.wasm."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="arcade-topbar">
+      <div class="shell topbar-row">
+        <div class="brand-block">
+          <span class="alpine-badge">RUST + WASM · 3D ENGINE</span>
+          <h1>Snow Rider 3D HTML5</h1>
+        </div>
+        <div class="score-board">
+          <div><span>Zone</span><strong id="hud-zone" class="mono">Morning</strong></div>
+          <div><span>Score</span><strong id="hud-score" class="mono">0</strong></div>
+          <div><span>Gifts</span><strong id="hud-gifts" class="mono">0</strong></div>
+          <div><span>Tricks</span><strong id="hud-tricks" class="mono">0</strong></div>
+          <div><span>Best</span><strong id="hud-best" class="mono">0</strong></div>
+          <a
+            class="src-link"
+            href="https://github.com/snowrider3d-html5/snowrider3d-html5.github.io/tree/main/rust/src"
+            target="_blank"
+            rel="noopener"
+          >
+            Rust Source ↗
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="slope-cabinet" aria-label="Full playable Rust WebAssembly Snow Rider 3D">
+        <div class="cabinet-bar">
+          <div class="cabinet-left">
+            <strong id="active-sled-label">Sled: Classic Red Wood</strong>
+            <span class="gamepad-pill mono" id="gamepad-status">Gamepad: Standby</span>
+          </div>
+          <div class="cabinet-actions">
+            <button id="open-garage-btn" type="button" class="cab-btn">Garage (<span id="unlocked-count">1</span>/8)</button>
+            <button id="theater-btn" type="button" class="cab-btn">Theater</button>
+            <button id="fullscreen-btn" type="button" class="cab-btn">Fullscreen</button>
+            <button id="mute-btn" type="button" class="cab-btn">Sound: ON</button>
+            <button id="pause-btn" type="button" class="cab-btn">Pause (P)</button>
+            <button id="restart-btn" type="button" class="cab-btn primary">New Run (R)</button>
+          </div>
+        </div>
+
+        <div class="canvas-frame" id="canvas-frame">
+          <canvas id="snow-canvas" width="960" height="540"></canvas>
+
+          <!-- Start Screen Overlay -->
+          <div id="title-overlay" class="game-overlay" role="dialog" aria-label="Start Snow Rider 3D">
+            <span class="overlay-badge">4 ALPINE ZONES · 8 UNLOCKABLE SLEDS</span>
+            <h2>Snow Rider 3D</h2>
+            <p>Carve past pine corridors, jump deep ice chasms, launch off cyan ramps for gift trails, and score aerial tricks.</p>
+            <div class="title-stats mono">
+              <span>Best: <strong id="title-best">0</strong></span>
+              <span>Lifetime Gifts: <strong id="title-gifts">0</strong></span>
+            </div>
+            <div class="overlay-btns">
+              <button id="start-play-btn" type="button" class="hero-play-btn">▶ PLAY RUN (SPACE)</button>
+              <button id="title-garage-btn" type="button" class="cab-btn lg">Sled Garage</button>
+            </div>
+          </div>
+
+          <!-- 8-Sled Garage Overlay -->
+          <div id="garage-overlay" class="game-overlay modal-scroll hidden" role="dialog" aria-label="8-Sled Garage">
+            <div class="modal-head">
+              <h2>Sled Garage · <span id="garage-gifts-total">0</span> Lifetime Gifts</h2>
+              <button id="close-garage-btn" type="button" class="cab-btn">Close ✕</button>
+            </div>
+            <div id="garage-grid" class="garage-grid"></div>
+          </div>
+
+          <!-- Wipeout Overlay -->
+          <div id="crash-overlay" class="game-overlay hidden" role="status">
+            <span class="overlay-badge danger">WIPEOUT</span>
+            <h2>Slope Run Complete</h2>
+            <p id="crash-summary"></p>
+            <p id="next-unlock-note" class="unlock-note"></p>
+            <div class="overlay-btns">
+              <button id="crash-retry" type="button" class="hero-play-btn">▶ RIDE AGAIN (R)</button>
+              <button id="crash-garage" type="button" class="cab-btn lg">Sled Garage</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="cabinet-foot">
+          <div class="mobile-controls" aria-label="Touch and mouse controls">
+            <button id="btn-left" type="button" class="pad-btn">◀ LEFT</button>
+            <button id="btn-jump" type="button" class="pad-btn jump">▲ JUMP (SPACE)</button>
+            <button id="btn-right" type="button" class="pad-btn">RIGHT ▶</button>
+          </div>
+          <div class="assist-chips">
+            <label class="assist-chip">
+              <input id="relaxed-mode" type="checkbox" />
+              <span>Relaxed Cruise (72%)</span>
+            </label>
+            <label class="assist-chip">
+              <input id="contrast-mode" type="checkbox" />
+              <span>High Contrast</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="disclosure-box" aria-label="Affiliate disclosure">
+        <strong>Affiliate Disclosure:</strong> As an Amazon Associate I earn from qualifying purchases.
+        Controller and ergonomic keyboard recommendations below link directly to Amazon without price scraping.
+      </section>
+
+      <div class="below-fold">
+        <article class="guide-panel">
+          <h2>4 Alpine Zones, Tricks &amp; Rust 3D Engine</h2>
+          <figure class="guide-figure">
+            <img
+              src="./images/snow-rider-slope-guide.png"
+              alt="Red wooden sled launching off a cyan snow ramp toward a red gift box while dodging pine trees"
+              loading="lazy"
+              width="800"
+              height="450"
+            />
+            <figcaption>
+              Hit glowing cyan ramps for high air over boulders and line up with curved red gift trails.
+            </figcaption>
+          </figure>
+          <ul>
+            <li><strong>4 Shifting Alpine Zones:</strong> Advance from <em>Morning Slopes (0m)</em> → <em>Pine Gorge (250m)</em> → <em>Ice Cavern (550m)</em> → <em>Blizzard Peak (900m+)</em>.</li>
+            <li><strong>Air Tricks (+15) &amp; Near Misses (+10):</strong> Jump cleanly over boulders, logs, snowballs, or ice chasms for Air Tricks, or carve close past pines for Near-Miss combos.</li>
+            <li><strong>8-Sled Garage:</strong> Every red gift adds +25 points and saves toward unlocking Santa Gold, Mint Cruiser, Cobalt Racer, Candy Cane, Shadow Carbon, Royal Violet, and Aurora Pro.</li>
+          </ul>
+
+          <h3>Pure Rust → WebAssembly 3D Architecture</h3>
+          <p>
+            Zero iframes and zero external crates: 3D perspective camera projection (<code>rust/src/projection.rs</code>), dynamic zone spawning &amp; ramp gift trails (<code>rust/src/world.rs</code>), and painter-sorted Z-slice physics (<code>rust/src/sled.rs</code>) compile directly to <code>snowrider3d_engine.wasm</code>.
+          </p>
+
+          <h3>Frequently Asked Questions</h3>
+          <dl class="faq">
+            <dt>Why is there a Relaxed Cruise toggle?</dt>
+            <dd>Lowering forward speed to 72% gives older players and casual desktop visitors extra time to react to rolling snowballs and ice chasms while widening spawn gaps in Rust.</dd>
+            <dt>Where are high scores and unlocked sleds stored?</dt>
+            <dd>Your personal best score, lifetime gifts, and active sled are saved locally in <code>localStorage</code> with zero tracking.</dd>
+          </dl>
+        </article>
+
+        <aside class="gear-panel" aria-labelledby="gear-title">
+          <h2 id="gear-title">Ergonomic Controllers &amp; Keyboards</h2>
+          <p class="muted small">
+            Comfortable wireless gamepads, high-contrast keyboards, and low-strain peripherals tested with browser WebAssembly games.
+          </p>
+          <div id="gear-list" class="gear-stack"></div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="alpine-footer">
+      <div class="shell footer-row">
+        <span>snowrider3d-html5 · MIT Open Source · Pure Rust + WebAssembly</span>
+        <span>As an Amazon Associate I earn from qualifying purchases.</span>
+      </div>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

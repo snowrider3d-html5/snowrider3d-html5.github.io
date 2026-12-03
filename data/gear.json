@@ -1,0 +1,37 @@
+[
+  {
+    "id": "ergo-m575",
+    "name": "Logitech ERGO M575 Wireless Trackball",
+    "benefit": "Comfortable thumb-ball steering setup alongside keyboard Spacebar jumps with zero arm strain.",
+    "spec": "Wireless 2.4GHz / BT · Ergonomic",
+    "asin": "B07W4DHQJ9"
+  },
+  {
+    "id": "logitech-k120",
+    "name": "Logitech K120 High-Contrast Wired Keyboard",
+    "benefit": "Full-size Arrow keys and wide Spacebar with bold white lettering for clear sled steering.",
+    "spec": "USB Plug & Play · Full-Size Arrows",
+    "asin": "B003ELVLKU"
+  },
+  {
+    "id": "large-print-kb",
+    "name": "Large-Print High-Contrast Keyboard",
+    "benefit": "4× oversized key legends help players spot Left, Right, and Spacebar instantly.",
+    "spec": "Oversized Print · High Contrast",
+    "searchQuery": "Large Print High Contrast Keyboard"
+  },
+  {
+    "id": "8bitdo-ultimate-2c",
+    "name": "8BitDo Ultimate 2C Wireless Controller",
+    "benefit": "Works natively with this game's HTML5 Gamepad API for smooth analog sled steering.",
+    "spec": "Hall-Effect Sticks · USB-C",
+    "asin": "B0D72TNXSC"
+  },
+  {
+    "id": "xbox-wireless",
+    "name": "Xbox Wireless Controller",
+    "benefit": "Standard comfortable grip with full browser Gamepad API D-pad and stick support.",
+    "spec": "Bluetooth / USB-C · Ergonomic",
+    "asin": "B0F1HX3WXX"
+  }
+]
